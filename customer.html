@@ -49,6 +49,7 @@ function badge(s){const v=ST[s]||ST.bought;return `<span class="bd" style="backg
 function live(x){return ['bought','active'].includes(x.status)}
 function draw(){if(!C){app.innerHTML='<div class="c">ไม่พบลูกค้า</div>';return}
  nm.textContent=`${C.icon||'👤'} ${C.name||'-'} · ${C.sex==='m'?'ชาย':'หญิง'} ${age()} ปี`;document.title=(C.name||'ลูกค้า')+' · IPF';
+ (function(){let t=document.getElementById('lgT');if(!t){t=document.createElement('label');t.id='lgT';t.className='noprint';t.style.cssText='display:inline-flex;gap:6px;align-items:center;margin-right:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;vertical-align:middle';t.title='แสดงกรมธรรม์ของคนนี้ในแอป LegacyMan (ข้อมูลสำหรับครอบครัว)';t.innerHTML='<input type="checkbox" id="lgC" style="margin:0;accent-color:#fff"> 📜 แสดงใน LegacyMan';const g=nm.nextElementSibling;g?g.insertBefore(t,g.firstChild):nm.after(t);document.getElementById('lgC').onchange=function(){C.legacy=this.checked?'Y':'';save()}}document.getElementById('lgC').checked=C.legacy==='Y'})();
  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const P=pol(),M=P.filter(x=>x.kind==='main'),R=P.filter(x=>x.kind==='rider'),A=P.filter(live);
  const sm=a=>a.reduce((s,x)=>s+(+x.prem||0),0),tM=sm(A.filter(x=>x.kind==='main')),tR=sm(A.filter(x=>x.kind==='rider'));

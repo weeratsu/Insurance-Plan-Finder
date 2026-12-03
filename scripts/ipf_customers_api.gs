@@ -6,7 +6,7 @@
  * POST (text/plain) JSON {token, action:'get'} | {token, action:'save', rows:[...]}
  * Safety: 'save' with 0 rows is refused if the sheet has data; every save keeps the previous copy in tab "History".
  */
-var COLS = ['id', 'name', 'sex', 'age', 'dob', 'icon', 'pages', 'note', 'updated_at', 'bought', 'notes'];
+var COLS = ['id', 'name', 'sex', 'age', 'dob', 'icon', 'pages', 'note', 'updated_at', 'bought', 'notes', 'legacy'];   // Dec 3 2026: legacy = 'Y' -> shown in LegacyMan
 function setup() {
   var ss = SpreadsheetApp.getActive();
   ['Customers', 'History'].forEach(function (n) { if (!ss.getSheetByName(n)) ss.insertSheet(n); });
