@@ -1,0 +1,48 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>กรมธรรม์ · IPF</title><link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:'Inter','Noto Sans Thai',sans-serif;background:#f7f7f9;margin:0;color:#1f2937}.w{max-width:980px;margin:0 auto;padding:16px}
+.hd{background:#D31145;color:#fff;border-radius:16px;padding:16px 20px}.hd h1{margin:0;font-size:20px}.hd p{margin:4px 0 0;font-size:13px;opacity:.9}.hd a{color:#fff;font-size:13px}
+.c{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;margin-top:14px}.c h3{margin:0 0 10px;font-size:16px;color:#D31145}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}.k{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px}.k .l{font-size:12px;color:#6b7280}.k .v{font-size:21px;font-weight:700}.k .s{font-size:12px;color:#6b7280}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#fdeef2;color:#D31145;padding:7px 8px;white-space:nowrap;text-align:right}td{padding:6px 8px;border-bottom:1px solid #f1f5f9;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.bar{height:12px;background:#e5e7eb;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#D31145}.now{background:#fff7e6;font-weight:600}.tag{background:#D31145;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px}
+.g{color:#047857}.r{color:#b91c1c}.m{color:#9ca3af}</style></head><body><div class="w" id="app">⏳ กำลังโหลด…</div>
+<script src="data/customers.js"></script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
+<script>
+/* policy.html (Dec 4 2026) — one page for ANY bought policy: policy.html?id=<customer id>&u=<contract uid> (or &no=<policy no>)
+ * Reads customer.bought[] from IPF Sheet. Per-contract fields used: sv:[surrender value by policy year 1..N], div:{year:[amt,'a'|'f']},
+ * payouts:[{d,amt,note}], pay:[{due,d,amt,ch}], sa, prem, py, date, end, no, doc, rm. Plan pages stay generic (sales). */
+const LS='ipf_customers_v1',Q=new URLSearchParams(location.search),f=n=>n==null||n===''?'-':Math.round(+n).toLocaleString('en-US'),f2=n=>(+n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dT=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'-';
+async function api(b){const W=window.IPF_SHEET||JSON.parse(localStorage.getItem('ipf_sheet_cfg')||'null');if(!W||!W.endpoint)throw new Error('no config');b.token=W.token;const r=await fetch(W.endpoint,{method:'POST',body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw new Error(j.error||'API');return j}
+function draw(L){const C=L.find(x=>x.id===Q.get('id'));if(!C){app.innerHTML='ไม่พบลูกค้า';return}
+ let B=C.bought;if(typeof B==='string')try{B=JSON.parse(B)}catch(e){B=[]}B=(Array.isArray(B)?B:[B]).filter(Boolean);
+ const x=B.find(p=>(Q.get('u')&&p.uid===Q.get('u'))||(Q.get('no')&&p.no===Q.get('no')));if(!x){app.innerHTML='ไม่พบกรมธรรม์';return}
+ const R=B.filter(r=>r.kind==='rider'&&(r.link===x.uid||(!r.link&&r.date===x.date)));
+ const dob=C.dob?new Date(C.dob):null,st=new Date(x.date),ageAt=d=>dob?d.getFullYear()-dob.getFullYear()-(d<new Date(d.getFullYear(),dob.getMonth(),dob.getDate())?1:0):'-';
+ const end=x.end?new Date(x.end):null,N=end?Math.round((end-st)/31557600000):(x.sv||[]).length||20,PY=+x.py||N,prem=+x.prem||0,rp=R.reduce((s,r)=>s+(+r.prem||0),0);
+ const ann=y=>new Date(st.getFullYear()+y,st.getMonth(),st.getDate()),today=new Date();let yr=0;for(let y=0;y<N;y++)if(ann(y)<=today)yr=y+1;
+ const pay=(x.pay||[]).slice().sort((a,b)=>a.due<b.due?-1:1),paidN=pay.length,paidAmt=pay.reduce((s,p)=>s+(+p.amt||0),0),CH=(window.IPFPAY&&IPFPAY.CH)||{};
+ const due=paidN<PY?ann(paidN):null,sv=x.sv||[],D=x.div||{},svNow=yr?(+sv[yr-1]||0):0;
+ const dA=Object.values(D).filter(v=>v[1]==='a').reduce((s,v)=>s+v[0],0),dF=Object.values(D).filter(v=>v[1]!=='a').reduce((s,v)=>s+v[0],0);
+ const PO=(x.payouts||[]),poT=PO.reduce((s,p)=>s+(+p.amt||0),0),totPrem=prem*PY;
+ let rows='';for(let y=1;y<=N;y++){const Y=st.getFullYear()+y-1,pr=y<=PY?prem:0,cum=Math.min(y,PY)*prem,s=sv[y-1],dv=D[Y],pp=pay.filter(p=>+String(p.due).slice(0,4)===Y),po=PO.filter(p=>+String(p.d).slice(0,4)===Y+1||(y===N&&+String(p.d).slice(0,4)===Y));
+  rows+=`<tr${y===yr?' class="now"':''}><td>${y}${y===yr?' <span class="tag">ตอนนี้</span>':''}</td><td>${ageAt(ann(y-1))}</td><td>${Y}</td><td>${pr?f(pr):'-'}</td><td>${f(cum)}</td><td>${s!=null?f(s):'-'}</td><td>${dv?(dv[1]==='a'?`<b class="g">${f2(dv[0])}</b> ✓`:`<span class="m">${f2(dv[0])}</span>`):'-'}</td><td>${po.length?'<b class="g">'+f(po.reduce((a,p)=>a+p.amt,0))+'</b>':'-'}</td><td style="text-align:left;font-size:12px">${pp.map(p=>`${dT(p.d)} · ${f(p.amt)} · ${CH[p.ch]||p.ch||''}`).join('<br>')||(y<=PY&&ann(y-1)<=today?'<span class="r">ยังไม่บันทึก</span>':'')}</td></tr>`}
+ app.innerHTML=`<div class="hd"><h1>📄 ${x.name||'-'}</h1><p>${C.icon||'👤'} ${C.name||''} · ${x.no?'เลขที่ '+x.no+' · ':''}ซื้อ ${dT(x.date)}${x.end?' · ครบสัญญา '+dT(x.end):''}</p><a href="customer.html?id=${encodeURIComponent(C.id)}">← หน้าลูกค้า</a> · <a href="current_customers.html?id=${encodeURIComponent(C.id)}">💰 บันทึกการจ่าย</a>${x.doc?` · <a href="${x.doc}" target="_blank">📑 สรุปเอกสาร</a>`:''}</div>
+ <div class="kp"><div class="k"><div class="l">ทุนประกัน</div><div class="v">${f(x.sa)}</div></div><div class="k"><div class="l">เบี้ย/ปี</div><div class="v">${f(prem+rp)}</div><div class="s">หลัก ${f(prem)}${rp?' + เพิ่มเติม '+f(rp):''} · ${PY} ปี</div></div>
+ <div class="k"><div class="l">จ่ายแล้ว (ตามบันทึก)</div><div class="v">${paidN} / ${PY} งวด</div><div class="s">${f(paidAmt)} บาท</div></div><div class="k"><div class="l">งวดถัดไป</div><div class="v ${due&&due<today?'r':''}">${due?dT(due.toISOString()):'ครบแล้ว'}</div><div class="s">${due&&due<today?'เลยกำหนด / ยังไม่บันทึก':''}</div></div></div>
+ <div class="c"><h3>⏳ การจ่ายเบี้ย</h3><div class="bar"><i style="width:${PY?paidN/PY*100:0}%"></i></div><div style="font-size:13px;color:#6b7280;margin-top:6px">จ่ายแล้ว ${paidN} งวด · เหลือ ${Math.max(PY-paidN,0)} งวด (≈ ${f(Math.max(PY-paidN,0)*(prem+rp))} บาท)</div></div>
+ <div class="c" style="border:2px solid #D31145"><h3>🎯 สรุปเงินที่จะได้รับ</h3><table><tr><th style="text-align:left">รายการ</th><th>บาท</th></tr>
+ ${PO.map(p=>`<tr><td>💵 ${dT(p.d)} (อายุ ${ageAt(new Date(p.d))}) ${p.note||''} <small class="g">รับประกัน</small></td><td>${f(p.amt)}</td></tr>`).join('')||'<tr><td colspan="2" class="m">ยังไม่ได้ใส่เงินคืน/ครบสัญญา (แก้ในหน้าลูกค้า ✏️)</td></tr>'}
+ ${Object.keys(D).length?`<tr><td>🎁 ปันผล · ได้แล้ว ${f2(dA)} ✓${x.div_acc?' (สะสม+ดอก '+f2(x.div_acc)+')':''} + คาดการณ์ ${f(dF)} <small style="color:#b45309">ไม่รับประกัน</small><br><small class="m">${x.div_src||''}</small></td><td>${f((+x.div_acc||dA)+dF)}</td></tr>`:''}
+ <tr style="font-weight:700"><td>รวมได้รับ</td><td>${f(poT+(+x.div_acc||dA)+dF)}</td></tr><tr><td>➖ เบี้ยสัญญาหลักรวม ${PY} ปี</td><td>${f(totPrem)}</td></tr>
+ <tr style="font-weight:700" class="${poT+(+x.div_acc||dA)+dF-totPrem>=0?'g':'r'}"><td>กำไร/ขาดทุน</td><td>${poT+(+x.div_acc||dA)+dF-totPrem>=0?'+':''}${f(poT+(+x.div_acc||dA)+dF-totPrem)}</td></tr>
+ ${yr?`<tr><td>💎 ถ้าเวนคืนตอนนี้ (ปีที่ ${yr})</td><td>${f(svNow)} <small class="${svNow-paidAmt>=0?'g':'r'}">(${svNow-paidAmt>=0?'+':''}${f(svNow-paidAmt)})</small></td></tr>`:''}</table>
+ ${x.rm?`<div style="font-size:12px;color:#6b7280;margin-top:6px">${x.rm}</div>`:''}</div>
+ <div class="c"><h3>📅 ตารางรายปี</h3><div style="overflow-x:auto"><table><tr><th>ปีที่</th><th>อายุ</th><th>ปี</th><th>เบี้ย</th><th>เบี้ยสะสม</th><th>เวนคืน</th><th title="✓ = ได้จริง · เทา = คาดการณ์">ปันผล ⓘ</th><th>เงินคืน</th><th style="text-align:left">การจ่าย (บันทึก)</th></tr>${rows}</table></div></div>
+ ${R.length?`<div class="c"><h3>➕ สัญญาเพิ่มเติม</h3><table><tr><th style="text-align:left">สัญญา</th><th>ทุน</th><th>เบี้ย/ปี</th></tr>${R.map(r=>`<tr><td>${r.name||'-'}</td><td>${f(r.sa)}</td><td>${f(r.prem)}</td></tr>`).join('')}</table></div>`:''}
+ ${x.doc?`<div class="c"><h3>📑 รายละเอียดจากสรุปเอกสาร</h3><iframe src="${x.doc}" style="width:100%;height:720px;border:0"></iframe></div>`:''}`;
+ document.title=(x.name||'กรมธรรม์')+' · '+(C.name||'')}
+let L=JSON.parse(localStorage.getItem(LS)||'[]');draw(L);
+api({action:'get'}).then(j=>{if(j.rows&&j.rows.length){L=j.rows;localStorage.setItem(LS,JSON.stringify(L));draw(L)}}).catch(()=>{});
+</script></body></html>
