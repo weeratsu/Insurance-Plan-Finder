@@ -51,9 +51,8 @@ window.IPF_setSV=function(k,sv){if(PLANS[k]){PLANS[k].sv=sv;fillSV()}};
 document.addEventListener('DOMContentLoaded',fillSV);
 const isLife=()=>/ชีวิต/.test(CUST.title||'')||PLANS.every(p=>p.type==='ตลอดชีพ');
 function cmp(){t1.textContent='⚖️ เปรียบเทียบแผน';t2.textContent='เทียบทุกแผน · '+(CUST.title||'แผนออมทรัพย์');
- let R=[['ประเภท',p=>p.type],
- ['#','💵 ทุน & การจ่าย'],['ทุนประกัน',p=>f(p.sa),p=>p.sa,'max','💎 ทุนสูงสุด'],
- ['จ่ายเบี้ย/ปี',p=>f(p.prem)],
+ let R=[['#','💵 ทุน & การจ่าย'],['ทุนประกัน',p=>f(p.sa),p=>p.sa,'max','💎 ทุนสูงสุด'],
+ ['จ่ายเบี้ย/ปี',p=>`<b style="font-size:17px;color:#1f2937">${f(p.prem)}</b>`],
  ['จ่ายกี่ปี',p=>p.payYears+' ปี',p=>p.payYears,'min','⏱️ จ่ายสั้นสุด'],
  ['รวมจ่าย',p=>f(S(p).paid)],
  ['#','⏳ อายุ & ระยะเวลา'],['💰 ได้เงินคืนครบที่อายุ',p=>'อายุ '+S(p).last,p=>S(p).last,'min','💰 ได้ครบไวสุด'],['🎯 จุดคุ้มทุน',p=>S(p).be?'อายุ '+S(p).be:'–',p=>S(p).be||999,'min','🎯 คุ้มทุนไวสุด'],['เริ่มรับเงินคืน',p=>'อายุ '+S(p).fc,p=>S(p).fc,'min','⚡ ได้เงินไวสุด'],
@@ -65,10 +64,10 @@ function cmp(){t1.textContent='⚖️ เปรียบเทียบแผน
   const rn=[...new Set(PLANS.flatMap(p=>(p.riders||[]).map(x=>x.n)))];
   if(rn.length){R.push(['#','🎁 สัญญาเพิ่มเติมแถมฟรี']);rn.forEach(n=>R.push([n,p=>{const x=(p.riders||[]).find(y=>y.n===n);return x?`<b>${f(x.sa)}</b><br><small style="color:var(--t2)">${x.d}</small>`:'–'}]))}}
  if(isLife())R=R.filter(r=>!['💰 ได้เงินคืนครบที่อายุ','🎯 จุดคุ้มทุน','เริ่มรับเงินคืน','ได้มากกว่าที่จ่าย','รวมจ่าย'].includes(r[0]));
- const cell=(r,p)=>{if(!r[2])return `<td>${r[1](p)}</td>`;const vs=PLANS.map(r[2]),b=r[3]==='max'?Math.max(...vs):Math.min(...vs),win=r[2](p)===b;
-  return win?`<td class="win">${r[1](p)}<span class="bdg">${r[4]}</span></td>`:`<td>${r[1](p)}</td>`};
- const wins=PLANS.map(p=>R.filter(r=>r[0]!=='#'&&r[2]&&(()=>{const vs=PLANS.map(r[2]);return r[2](p)===(r[3]==='max'?Math.max(...vs):Math.min(...vs))})()).map(r=>r[4]));
- app.innerHTML=`<div class="sec" style="overflow-x:auto"><table class="ft cmpT"><tr><th></th>${PLANS.map((p,i)=>`<th style="cursor:pointer" onclick="render(${i})">${p.code} ↗</th>`).join('')}</tr>${R.map(r=>r[0]==='#'?`<tr class="grp"><td colspan="${PLANS.length+1}">${r[1]}</td></tr>`:`<tr><td class="lb">${r[0]}</td>${PLANS.map(p=>cell(r,p)).join('')}</tr>`).join('')}</table></div>${diffSec()}
+ const cell=(r,p)=>{if(!r[2])return `<td>${r[1](p)}</td>`;const vs=PLANS.map(r[2]),b=r[3]==='max'?Math.max(...vs):Math.min(...vs),win=r[2](p)===b&&new Set(vs).size>1;
+  return win?`<td class="win" title="${r[4]}">${r[1](p)} <span style="color:#16a34a">✓</span></td>`:`<td>${r[1](p)}</td>`};
+ const wins=PLANS.map(p=>R.filter(r=>r[0]!=='#'&&r[2]&&(()=>{const vs=PLANS.map(r[2]);return new Set(vs).size>1&&r[2](p)===(r[3]==='max'?Math.max(...vs):Math.min(...vs))})()).map(r=>r[4]));
+ app.innerHTML=`<div class="sec" style="overflow-x:auto"><table class="ft cmpT"><tr><th></th>${PLANS.map((p,i)=>`<th style="cursor:pointer" onclick="render(${i})">${p.code} ↗<div style="font-size:20px;font-weight:700;color:#1f2937;margin-top:2px">${f(p.prem)}<small style="font-size:12px;font-weight:400;color:var(--t2)"> /ปี</small></div></th>`).join('')}</tr>${R.map(r=>r[0]==='#'?`<tr class="grp"><td colspan="${PLANS.length+1}">${r[1]}</td></tr>`:`<tr><td class="lb">${r[0]}</td>${PLANS.map(p=>cell(r,p)).join('')}</tr>`).join('')}</table></div>${diffSec()}
  <div class="sec"><h3>🏅 จุดเด่นของแต่ละแผน</h3><div class="hg">${PLANS.map((p,i)=>`<div class="hc" style="cursor:pointer" onclick="render(${i})"><b style="color:var(--aia)">${p.code} ↗</b><div>${wins[i].length?wins[i].map(w=>`<span class="bdg">${w}</span>`).join(''):'<span style="color:var(--m);font-size:13px">–</span>'}</div><div class="hs">จ่าย ${f(p.prem)}/ปี × ${p.payYears} ปี · ได้คืน ${f(S(p).back)}</div></div>`).join('')}</div></div>${advice(wins)}`}
 
 function diffSec(){if(PLANS.length<2)return '';const o=PLANS.map((p,i)=>i).sort((a,b)=>PLANS[a].prem-PLANS[b].prem),b=PLANS[o[0]],sb=S(b),
