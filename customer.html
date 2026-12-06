@@ -27,7 +27,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1
 <div class="tabs"><button class="tb on" data-t="ov">📊 ภาพรวม</button><button class="tb" data-t="po">📄 กรมธรรม์</button><button class="tb" data-t="of">🎯 แผนเสนอ</button><button class="tb" data-t="no">📝 Note</button><button class="tb" data-t="rp">🖨️ Report</button></div>
 <div id="app"></div></div>
 <div class="ov" id="ov"><form class="fm" id="fm" onsubmit="return false"></form></div>
-<script src="data/customers.js"></script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
+<script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
 <script>
 const LS='ipf_customers_v1',ID=new URLSearchParams(location.search).get('id');
 const f=n=>n==null||n===''?'-':(+n).toLocaleString('en-US',{maximumFractionDigits:2});
