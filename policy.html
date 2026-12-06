@@ -7,7 +7,7 @@
 table{width:100%;border-collapse:collapse;font-size:13px}th{background:#fdeef2;color:#D31145;padding:7px 8px;white-space:nowrap;text-align:right}td{padding:6px 8px;border-bottom:1px solid #f1f5f9;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 .bar{height:12px;background:#e5e7eb;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#D31145}.now{background:#fff7e6;font-weight:600}.tag{background:#D31145;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px}
 .g{color:#047857}.r{color:#b91c1c}.m{color:#9ca3af}</style></head><body><div class="w" id="app">⏳ กำลังโหลด…</div>
-<script src="data/customers.js"></script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
+<script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
 <script>
 /* policy.html (Dec 4 2026) — one page for ANY bought policy: policy.html?id=<customer id>&u=<contract uid> (or &no=<policy no>)
  * Reads customer.bought[] from IPF Sheet. Per-contract fields used: sv:[surrender value by policy year 1..N], div:{year:[amt,'a'|'f']},

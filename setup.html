@@ -8,7 +8,7 @@ select,input{padding:6px 8px;border:1px solid #e5e7eb;border-radius:8px;font:inh
 <div class="hd"><h1>⚙️ ตั้งค่าหน้าแผน</h1><a href="index.html?admin">← กลับ</a></div>
 <div class="c"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><input id="q" placeholder="🔍 ค้นหา" oninput="draw()" style="flex:1"><select id="fb" onchange="draw()"></select><select id="fk" onchange="draw()"></select><select id="fc" onchange="draw()"></select><select id="fg" onchange="draw()"></select><select id="fa" onchange="draw()"></select></div>
 <div id="t"></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#6b7280;align-items:center"><span>บันทึกในเบราว์เซอร์นี้ · ใช้กับตัวกรองในหน้าลูกค้า</span><span><button class="b" style="background:#eee" onclick="exp()">📋 คัดลอกไปใส่ customers.js</button> <button class="b" style="background:#D31145;color:#fff" onclick="sv()">✓ บันทึก</button></span></div></div></div>
-<script>const KEY='ipf_page_meta';</script><script src="data/customers.js"></script><script>
+<script>const KEY='ipf_page_meta';</script><script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script>
 if(!window._fi){window._fi=1;document.addEventListener('DOMContentLoaded',()=>{});}
 function draw(){
 const E=Object.entries(CUSTOMERS),KD={main:'สัญญาหลัก',rider:'สัญญาเพิ่มเติม'},GD={m:'ชาย',f:'หญิง'};
