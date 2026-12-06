@@ -29,7 +29,7 @@ document.addEventListener('click',e=>{const w=document.getElementById('myPol');i
 </div>
 
 </div>
-<script src="data/customers.js"></script><script src="js/config-sheet.js" onerror="/* no Sheet config */"></script><script src="js/network.js"></script>
+<script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script src="js/config-sheet.js" onerror="/* no Sheet config */"></script><script src="js/network.js"></script>
 <script>
 const q=new URLSearchParams(location.search);
 const OLD={f43:'f43-k7m2q',m25:'m25-x9p4t'};

@@ -22,7 +22,7 @@ document.addEventListener('click',e=>{const w=document.getElementById('myPol');i
 <a href="hospitals.html" style="display:block;margin-top:14px;text-align:center;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--b);color:var(--aia);font-weight:700;text-decoration:none">🏥 ค้นหาโรงพยาบาลใน AIA Smart Network →</a>
 
 </div>
-<script src="data/customers.js"></script><script src="js/config-sheet.js" onerror="/* no Sheet config */"></script><script src="js/network.js"></script>
+<script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script src="js/config-sheet.js" onerror="/* no Sheet config */"></script><script src="js/network.js"></script>
 <script>
 const q=new URLSearchParams(location.search);
 const OLD={f43:'f43-k7m2q',m25:'m25-x9p4t'};
