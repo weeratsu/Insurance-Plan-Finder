@@ -28,7 +28,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1
 <div id="flt" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px"></div>
 <div id="app"></div></div>
 <div class="ov" id="ov"><form class="fm" id="fm" onsubmit="return false"></form></div>
-<script src="data/customers.js"></script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
+<script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script>
 <script>
 const LS='ipf_customers_v1',Q=new URLSearchParams(location.search),ONE=Q.get('id');
 const f=n=>n==null||n===''?'-':(+n).toLocaleString('en-US',{maximumFractionDigits:2}),D=IPFPAY.dT,PY=IPFPAY;
