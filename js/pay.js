@@ -12,10 +12,11 @@ const pd=s=>{if(!s)return null;const[y,m,d]=String(s).slice(0,10).split('-').map
 const addM=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),last));return x};
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 const live=x=>!x.status||['bought','active'].includes(x.status);
-function uid(x){return x.uid||(x.uid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}
+// Dec 8 2026: stable uid (was random → regenerated on every load, so ☑ CashMan / pay log couldn't find the policy after refresh)
+function uid(x){if(x.uid)return x.uid;var k=String(x.no||((x.name||x.plan||'')+'|'+(x.date||''))).replace(/\s+/g,'');var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return x.uid='p'+(h>>>0).toString(36)}
 function list(c){const b=c&&c.bought;return !b?[]:Array.isArray(b)?b:[b]}
 /* book = main contract + its riders (explicit link first, else same purchase date — old rule) */
-function books(P){P.forEach(x=>{x.kind=x.kind||(x.rider?'rider':'main');uid(x)});
+function books(P){P.forEach(x=>{x.kind=x.kind||(x.rider?'rider':'main');uid(x);if(window.IPF_PV)IPF_PV.fill(x)});
  const M=P.filter(x=>x.kind==='main').sort((a,b)=>(a.date||'')<(b.date||'')?-1:1),used=new Set(),out=M.map(m=>({main:m,riders:[]}));
  P.filter(r=>r.kind==='rider'&&r.link).forEach(r=>{const b=out.find(o=>o.main.uid===r.link);if(b){b.riders.push(r);used.add(r)}});
  out.forEach(b=>P.filter(r=>r.kind==='rider'&&!used.has(r)&&!r.link&&r.date&&r.date===b.main.date).forEach(r=>{b.riders.push(r);used.add(r)}));

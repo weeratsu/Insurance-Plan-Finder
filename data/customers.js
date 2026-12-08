@@ -13,6 +13,7 @@ const CUSTOMERS={
  "rung-45":{brand:"aia",cat:"savings",kind:"main",g:"f",age:45,plans:[["AIA Saving Sure (NP)", 100000, 33448], ["AIA Endowment 15/25", 370000, 30710], ["AIA Excellent (Non Par)", 200000, 30980], ["5Pay10 (Non Par)", 35000, 30800]],icon:"👩",lbl:"ออมทรัพย์ · หญิง 45",url:"plans/savings_f45.html"},
  "captain-25":{brand:"aia",cat:"savings",kind:"main",g:"m",age:25,plans:[["5Pay10 (Non Par)", 30000, 26100], ["AIA Endowment 15/25", 350000, 28350], ["AIA Excellent (Non Par)", 170000, 25993]],icon:"👨",lbl:"ออมทรัพย์ · ชาย 25",url:"plans/savings_m25.html"},
  "pirung-74":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["Pay Life Plus 20Pay · เบี้ย 30,713", 250000, 30712.5], ["Pay Life Plus 20Pay · เบี้ย 25,000", 203500.2, 25000]],icon:"👨",lbl:"ประกันชีวิต · ชาย 74",url:"plans/life_m74.html"},
+ "mae-pa":{brand:"aia",cat:"pa",kind:"main",g:"f",age:70,plans:[["AIA PA อุบัติเหตุส่วนบุคคล (AIAPA2500)", 575000, 4500]],icon:"👩",lbl:"ประกันอุบัติเหตุ (PA) · หญิง 70",url:"policies/mum_pa.html"},
  "mae-68":{brand:"aia",cat:"life",kind:"main",g:"f",age:68,plans:[["Pay Life Plus 20Pay (NP)", 250000, 18690]],icon:"👩",lbl:"ประกันชีวิต · หญิง 68",url:"plans/life_f68.html"},
  "vorn-43":{brand:"aia",cat:"life",kind:"main",g:"m",age:43,plans:[["Pay Life Plus 20Pay (NP)", 600000, 20502]],icon:"👨",lbl:"ประกันชีวิต · ชาย 43",url:"plans/life_m43.html"},
  "allianz-self":{brand:"allianz",cat:"life",kind:"main",g:"m",age:39,plans:[["มาย ดับเบิล พลัส 25/20 (มีเงินปันผล)",300000,20652]],icon:"👨",lbl:"Allianz มาย ดับเบิล พลัส 25/20 · ชาย 39",url:"plans/allianz_m_self.html"},
@@ -25,7 +26,8 @@ const CUSTOMERS={
  "rider_mpci_m25":{brand:"aia",cat:"mpci",kind:"rider",rid:"mpci",g:"m",age:25,plans:[["MPCI Plus (MPCI + Total Care)", 1150000, 5807.5]],icon:"👨",lbl:"Multi-Pay CI Plus · ชาย 25",url:"plans/rider_mpci_m25.html"},
  "rider_ahc_m25":{brand:"aia",cat:"ahc",kind:"rider",rid:"ahc",g:"m",age:25,plans:[["AIA Health Cancer 10 หน่วย", 10, 1314]],icon:"👨",lbl:"Health Cancer · ชาย 25",url:"plans/rider_ahc_m25.html"},
  "rider_mpci_m43":{brand:"aia",cat:"mpci",kind:"rider",rid:"mpci",g:"m",age:43,plans:[["MPCI Plus (MPCI + Total Care)", 300000, 5061]],icon:"👨",lbl:"Multi-Pay CI Plus · ชาย 43",url:"plans/rider_mpci_m43.html"},
- "rider_ahc_m43":{brand:"aia",cat:"ahc",kind:"rider",rid:"ahc",g:"m",age:43,plans:[["AIA Health Cancer 10 หน่วย", 10, 3254]],icon:"👨",lbl:"Health Cancer · ชาย 43",url:"plans/rider_ahc_m43.html"},
+ "rider_ahc_f68":{brand:"aia",cat:"ahc",kind:"rider",rid:"ahc",g:"f",age:68,plans:[["AIA Health Cancer 1 หน่วย (แบบ 2012a)", 1, 1750]],icon:"👩",lbl:"Health Cancer · หญิง 68",url:"policies/mum_aia.html"},
+"rider_ahc_m43":{brand:"aia",cat:"ahc",kind:"rider",rid:"ahc",g:"m",age:43,plans:[["AIA Health Cancer 10 หน่วย", 10, 3254]],icon:"👨",lbl:"Health Cancer · ชาย 43",url:"plans/rider_ahc_m43.html"},
 };
 
 

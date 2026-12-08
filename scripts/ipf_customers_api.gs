@@ -37,6 +37,32 @@ function doPost(e) {
       if (vals.length) sh.getRange(2, 1, vals.length, COLS.length).setValues(vals);
       return out_({ ok: true, rows: vals.length });
     }
+    // Dec 8 2026: CashMan › Insurance Payments — change ONE contract's pay log / surrender value without overwriting the rest.
+    // {action:'pay', cid, uid, op:'add'|'del'|'sv', rec:{id,due,d,amt,ch,rm} | id | {sv_now, sv_at}}
+    if (r.action === 'pay') {
+      var bi = COLS.indexOf('bought'), ui = COLS.indexOf('updated_at'), last = sh.getLastRow(); if (last < 2) return out_({ ok: false, error: 'no data' });
+      var data = sh.getRange(2, 1, last - 1, COLS.length).getValues(), row = -1;
+      for (var i = 0; i < data.length; i++) if (String(data[i][0]) === String(r.cid)) { row = i; break; }
+      if (row < 0) return out_({ ok: false, error: 'customer not found' });
+      var B; try { B = JSON.parse(data[row][bi] || '[]'); } catch (x) { B = []; } if (!Array.isArray(B)) B = B ? [B] : [];
+      var p = B.filter(function (x) { return x && x.uid === r.uid; })[0]; if (!p) return out_({ ok: false, error: 'policy not found' });
+      SpreadsheetApp.getActive().getSheetByName('History').appendRow([new Date().toISOString(), JSON.stringify({ pay: r, before: p.pay || [], sv: p.sv_now })]);
+      if (!Array.isArray(p.pay)) p.pay = [];
+      if (r.op === 'add' && r.rec) { p.pay = p.pay.filter(function (x) { return x.id !== r.rec.id; }); p.pay.push(r.rec); }
+      else if (r.op === 'del') p.pay = p.pay.filter(function (x) { return x.id !== r.id; });
+      else if (r.op === 'sv' && r.rec) { p.sv_now = r.rec.sv_now; p.sv_at = r.rec.sv_at; }
+      // Dec 8 2026: {op:'div', rec:{year, amt, kind:'a'|'f'}} — amt '' deletes the year
+      // Dec 8 2026: {op:'au', rec:{au:bool, au_dm:'dd/mm', card_id}} — autopay set from CashMan (same fields as IPF policy form)
+      else if (r.op === 'au' && r.rec) { p.au = !!r.rec.au; p.au_dm = r.rec.au_dm || ''; if (r.rec.card_id !== undefined) p.au_card = r.rec.card_id || ''; }
+      // Dec 8 2026: {op:'rprem', rec:{<rider uid>: premium}} — update rider premiums from latest actual payment
+      else if (r.op === 'rprem' && r.rec) { B.forEach(function (x) { if (x && x.uid && r.rec[x.uid] != null) { x.prem = +r.rec[x.uid]; x.prem_at = new Date().toISOString().slice(0, 10); } }); }
+      else if (r.op === 'svlist' && r.rec && Array.isArray(r.rec.sv)) { p.sv = r.rec.sv; }   // Dec 8 2026: whole yearly surrender table
+      else if (r.op === 'div' && r.rec && r.rec.year) { if (!p.div || typeof p.div !== 'object') p.div = {}; var yk = String(r.rec.year); if (r.rec.amt === '' || r.rec.amt == null) delete p.div[yk]; else p.div[yk] = [+r.rec.amt, r.rec.kind === 'f' ? 'f' : 'a']; }
+      else return out_({ ok: false, error: 'bad op' });
+      var now = new Date().toISOString();
+      sh.getRange(row + 2, bi + 1).setValue(JSON.stringify(B)); sh.getRange(row + 2, ui + 1).setValue(now);
+      return out_({ ok: true, pay: p.pay, sv_now: p.sv_now, sv_at: p.sv_at, div: p.div || {}, sv: p.sv || [], au: !!p.au, au_dm: p.au_dm || '', au_card: p.au_card || '', updated_at: now });
+    }
     return out_({ ok: false, error: 'unknown action' });
   } catch (x) { return out_({ ok: false, error: String(x) }); } finally { try { lock.releaseLock(); } catch (x) { } }
 }

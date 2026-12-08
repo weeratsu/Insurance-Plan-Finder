@@ -12,4 +12,12 @@ const PLANS=[{"code": "20 Pay Life (NP)", "th": "เอไอเอ ตลอด
 </script>
 <script src="../plan-template.js?v=3"></script>
 
+<script>(function(){const SV=[0, 1200, 3450, 5850, 8550, 11400, 14850, 17550, 20550, 23700, 26850, 30300, 33750, 37350, 41250, 45150, 49200, 53550, 58050, 62700, 65100, 67500, 70050, 72600, 75300, 77850, 80550, 83100, 85800, 88350, 90900, 93300, 95850, 98100, 100500, 102750, 105000, 107100, 109200, 111300, 113250, 115200, 117150, 119100, 121050, 122850, 124650, 126450, 128100, 129750, 131550, 133500, 135750, 138600, 142950, 150000],P=3808.5,A0=43,f=n=>Math.round(n).toLocaleString('en-US');try{if(window.IPF_setSV)IPF_setSV(0,SV)}catch(e){}
+let be=null;const rows=SV.map((v,i)=>{const cp=P*Math.min(i+1,20),d=v-cp;if(be===null&&v&&d>=0)be=A0+i;return{a:A0+i,cp,v,d,pc:cp?v/cp*100:0}});
+const tr=rows.map(r=>`<tr${r.a===be?' style="background:#dcfce7"':''}><td>${r.a}${r.a===be?' 🎯':''}</td><td>${f(r.cp)}</td><td>${r.v?f(r.v):'-'}</td><td style="color:${r.d>=0?'#16a34a':'#dc2626'};font-weight:600">${r.d>=0?'+':''}${f(r.d)}</td><td>${r.pc.toFixed(0)}%</td></tr>`).join('');
+const h=`<div class="sec"><h3>🔄 กรณีเวนคืนกรมธรรม์</h3><div style="font-size:14px;line-height:1.7;margin-bottom:8px">🎯 เวนคืนแล้ว<b>ไม่ขาดทุนเมื่ออายุ ${be}</b> (ได้ ${f(SV[be-A0])} vs จ่าย ${f(P*20)}) · ก่อนหน้านั้นเวนคืนจะได้น้อยกว่าเบี้ยที่จ่าย</div>
+<details><summary style="cursor:pointer;color:var(--aia);font-weight:600">ดูตารางเวนคืนรายปี</summary><div style="font-size:12px;color:var(--t2);margin:6px 0">เงินค่าเวนคืน ณ ปีกรมธรรม์นั้น เทียบเบี้ยหลักสะสม (ไม่รวมสัญญาเพิ่มเติม)</div>
+<div style="overflow-x:auto"><table class="ft"><tr><th>อายุ</th><th>เบี้ยสะสม</th><th>เงินค่าเวนคืน</th><th>กำไร/ขาดทุน</th><th>% ของเบี้ย</th></tr>${tr}</table></div></details></div>
+<div class="sec"><h3>➕ สัญญาเพิ่มเติม</h3><div style="font-size:14px;line-height:1.7">🫁 <b>AIA Multi-Pay CI</b> (ภายใต้ MPCI Plus) · ทุน 200,000 · เบี้ย 1,860/ปี<br><span style="color:var(--t2);font-size:13px">เบี้ยสัญญาเพิ่มเติมรวม 2,008 · เบี้ยรวมปีแรก 5,816.50 (เบี้ยสัญญาเพิ่มเติมปรับตามอายุทุกปี)</span></div></div>`;
+const n=document.querySelector('.note')||document.getElementById('app');if(n)n.insertAdjacentHTML(n.classList&&n.classList.contains('note')?'beforebegin':'beforeend',h)})();</script>
 </body></html>
