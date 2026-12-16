@@ -5,10 +5,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head><body>
+<script>document.write('<script src="../data/plans/maerung-70.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 // ---- Customer data only. Layout lives in plan-template.js ----
-const CUST={name:"",icon:"👩",age:70,title:"แผนประกันชีวิต",taxNote:"ใบเสนอขายไม่ได้คำนวณลดหย่อนภาษี (ฐานภาษี 0%) · ของแถมฟรี: TI (ภาวะเจ็บป่วยระยะสุดท้าย) และ WPCI (ยกเว้นเบี้ยเมื่อเป็นโรคร้ายแรง 44 โรค)"};
-const PLANS=[{"code": "Pay Life Plus 20Pay (NP)", "th": "เอไอเอ ตลอดชีพ พลัส ชำระเบี้ย 20 ปี (ไม่มีเงินปันผล) · แถมฟรี TI 270,000 + WPCI 300,000", "type": "ตลอดชีพ", "sa": 300000, "prem": 24729, "payYears": 20, "startAge": 70, "tax": null, "taxRate": 0, "cover": "ตลอดชีพ ถึงอายุ 99 ปี", "cashNote": "ไม่มีเงินคืนระหว่างทาง · ครบสัญญาอายุ 99 รับ 494,700 บาท", "death": [300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 300000, 321477, 346206, 370935, 395664, 420393, 445122, 469851, 494580, 494580, 494580, 494580, 494580, 494580, 494580, 494580, 494580, 494700], "cash": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 494700], "riders": [{"n": "🫁 TI (ฟรี)", "sa": 270000, "d": "ภาวะเจ็บป่วยระยะสุดท้าย · จ่ายผลประโยชน์ + ยกเว้นเบี้ย"}, {"n": "📋 WPCI (ฟรี)", "sa": 300000, "d": "โรคร้ายแรง 44 โรค · ยกเว้นเบี้ย คุ้มครองต่อ"}]}];
+const _D=(window.IPF_PLANS||{})["maerung-70"];if(!_D)document.body.innerHTML='<p style="padding:20px">❌ โหลดข้อมูลแผนไม่ได้ (data/plans/maerung-70.js)</p>';
+const CUST=_D.cust,PLANS=_D.plans;
 </script>
 <script src="../plan-template.js?v=3"></script><script>(function(){const n=document.querySelector('.note');if(!n)return;n.insertAdjacentHTML('beforebegin',`<div class="sec"><h3>🎁 สัญญาเพิ่มเติมที่แถมฟรี (ไม่ต้องจ่ายเบี้ยเพิ่ม)</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;font-size:14px;line-height:1.6">

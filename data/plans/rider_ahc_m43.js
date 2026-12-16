@@ -1,0 +1,2 @@
+/* data/plans/rider_ahc_m43.js — Phase 1 (16 ธ.ค. 2569) · ข้อมูลแผนชุดเดียว (ดึงจากหน้าแผนเดิม) */
+(window.IPF_PLANS=window.IPF_PLANS||{})["rider_ahc_m43"]={"id": "rider_ahc_m43", "brand": "aia", "cat": "ahc", "kind": "rider", "rid": "ahc", "g": "m", "age": 43, "lbl": "Health Cancer · ชาย 43", "icon": "👨", "page": "plans/rider_ahc_m43.html", "render": "custom", "plans": [{"code": "AIA Health Cancer 10 หน่วย", "sa": 10, "prem": 3254}]};

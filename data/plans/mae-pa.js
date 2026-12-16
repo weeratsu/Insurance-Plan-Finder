@@ -1,0 +1,2 @@
+/* data/plans/mae-pa.js — Phase 1 (16 ธ.ค. 2569) · ข้อมูลแผนชุดเดียว (ดึงจากหน้าแผนเดิม) */
+(window.IPF_PLANS=window.IPF_PLANS||{})["mae-pa"]={"id": "mae-pa", "brand": "aia", "cat": "pa", "kind": "main", "g": "f", "age": 70, "lbl": "ประกันอุบัติเหตุ (PA) · หญิง 70", "icon": "👩", "page": "policies/mum_pa.html", "render": "custom", "plans": [{"code": "AIA PA อุบัติเหตุส่วนบุคคล (AIAPA2500)", "sa": 575000, "prem": 4500}]};

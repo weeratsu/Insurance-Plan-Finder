@@ -1,0 +1,2 @@
+/* data/plans/allianz-self.js — Phase 1 (16 ธ.ค. 2569) · ข้อมูลแผนชุดเดียว (ดึงจากหน้าแผนเดิม) */
+(window.IPF_PLANS=window.IPF_PLANS||{})["allianz-self"]={"id": "allianz-self", "brand": "allianz", "cat": "life", "kind": "main", "g": "m", "age": 39, "lbl": "Allianz มาย ดับเบิล พลัส 25/20 · ชาย 39", "icon": "👨", "page": "plans/allianz_m_self.html", "render": "custom", "plans": [{"code": "มาย ดับเบิล พลัส 25/20 (มีเงินปันผล)", "sa": 300000, "prem": 20652}]};

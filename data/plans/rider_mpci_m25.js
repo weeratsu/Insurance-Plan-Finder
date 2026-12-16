@@ -1,0 +1,2 @@
+/* data/plans/rider_mpci_m25.js — Phase 1 (16 ธ.ค. 2569) · ข้อมูลแผนชุดเดียว (ดึงจากหน้าแผนเดิม) */
+(window.IPF_PLANS=window.IPF_PLANS||{})["rider_mpci_m25"]={"id": "rider_mpci_m25", "brand": "aia", "cat": "mpci", "kind": "rider", "rid": "mpci", "g": "m", "age": 25, "lbl": "Multi-Pay CI Plus · ชาย 25", "icon": "👨", "page": "plans/rider_mpci_m25.html", "render": "custom", "plans": [{"code": "MPCI Plus (MPCI + Total Care)", "sa": 1150000, "prem": 5807.5}]};

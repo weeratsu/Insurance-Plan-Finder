@@ -1,0 +1,2 @@
+/* data/plans/index.js — รายชื่อไฟล์ข้อมูลแผน (Phase 1) */
+window.IPF_PLAN_IDS=["f43-k7m2q", "m25-x9p4t", "m30-hlth", "beer-28", "m28-hlth", "m74-1m", "m74-500k", "rung-45", "captain-25", "pirung-74", "mae-pa", "mae-68", "vorn-43", "allianz-self", "toey-f43", "captain-life25", "maerung-70", "kung-40", "vorn-45", "rider_mpci_f43", "rider_mpci_m25", "rider_ahc_m25", "rider_mpci_m43", "rider_ahc_f68", "rider_ahc_m43"];

@@ -1,0 +1,2 @@
+/* data/plans/rider_ahc_f68.js — Phase 1 (16 ธ.ค. 2569) · ข้อมูลแผนชุดเดียว (ดึงจากหน้าแผนเดิม) */
+(window.IPF_PLANS=window.IPF_PLANS||{})["rider_ahc_f68"]={"id": "rider_ahc_f68", "brand": "aia", "cat": "ahc", "kind": "rider", "rid": "ahc", "g": "f", "age": 68, "lbl": "Health Cancer · หญิง 68", "icon": "👩", "page": "policies/mum_aia.html", "render": "custom", "plans": [{"code": "AIA Health Cancer 1 หน่วย (แบบ 2012a)", "sa": 1, "prem": 1750}]};
