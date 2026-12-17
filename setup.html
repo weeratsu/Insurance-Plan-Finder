@@ -4,7 +4,21 @@
 <style>body{font-family:'Inter','Noto Sans Thai',sans-serif;background:#f7f7f9;margin:0;color:#1f2937}.w{max-width:1000px;margin:0 auto;padding:16px}
 .hd{background:#D31145;color:#fff;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}.hd h1{margin:0;font-size:20px}.hd a{color:#fff;text-decoration:none;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:20px;font-size:14px}
 .c{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-top:14px;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#6b7280;font-size:13px;padding:8px;border-bottom:2px solid #e5e7eb}td{padding:6px 8px;border-bottom:1px solid #f1f5f9}
-select,input{padding:6px 8px;border:1px solid #e5e7eb;border-radius:8px;font:inherit}.b{border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}</style></head><body><div class="w">
+select,input{padding:6px 8px;border:1px solid #e5e7eb;border-radius:8px;font:inherit}.b{border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}</style><link rel="stylesheet" href="css/sidenav.css"></head><body><!--SIDENAV--><aside id="snav"><div class="sn-top"><a href="index.html?admin" class="sn-brand">🩺 <b>IPF</b></a><button class="sn-col" onclick="snCol()" title="ย่อ/ขยายเมนู">«</button></div>
+<a class="sn-i" href="index.html?admin" data-p="index.html">🏠 <span>หน้าแรก</span></a>
+<div class="sn-g" data-g="cust"><button class="sn-h" onclick="snG(this)">👤 <span>ลูกค้า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="customers.html" data-p="customers.html customer.html">📋 <span>จัดการลูกค้า</span></a>
+<div class="sn-sub sn-ct" id="snCust"><div class="sn-t">👤 ลูกค้าที่เปิดอยู่</div><a class="sn-i" data-t="ov" href="#">📊 <span>ภาพรวม</span></a><a class="sn-i" data-t="po" href="#">📄 <span>กรมธรรม์</span></a><a class="sn-i" data-t="of" href="#">🎯 <span>แผนเสนอ</span></a><a class="sn-i" data-t="no" href="#">📝 <span>Note</span></a><a class="sn-i" data-t="rp" href="#">🖨️ <span>Report</span></a></div>
+<a class="sn-i" href="current_customers.html" data-p="current_customers.html">💰 <span>ลูกค้าปัจจุบัน</span></a>
+<div class="sn-sub" id="snFav" data-r=""></div></div></div>
+<div class="sn-g" data-g="plan"><button class="sn-h" onclick="snG(this)">📄 <span>หน้าแผน</span><i>▾</i></button><div class="sn-s" id="snPlans" data-r=""></div></div>
+<a class="sn-i" href="hospitals.html" data-p="hospitals.html">🏥 <span>ค้นหา รพ.</span></a>
+<div class="sn-g" data-g="set"><button class="sn-h" onclick="snG(this)">⚙️ <span>ตั้งค่า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="settings.html" data-p="settings.html">🔗 <span>เชื่อม Sheet</span></a>
+<a class="sn-i" href="setup.html" data-p="setup.html">🗂️ <span>จัดการหน้าแผน</span></a>
+<a class="sn-i" href="import.html" data-p="import.html">📥 <span>นำเข้าแผน</span></a>
+<a class="sn-i" href="hospitals-edit.html" data-p="hospitals-edit.html">🏥 <span>แก้ไข รพ.</span></a></div></div>
+</aside><button id="snBtn" onclick="document.body.classList.toggle('sn-open')">☰</button><div id="snView" hidden><div class="sv-h"><b class="sv-t"></b><a class="sv-o" target="_blank" rel="noopener">↗ เปิดแท็บใหม่ (ส่งลูกค้า)</a><button class="sv-x" title="ปิด (Esc)">✕</button></div><iframe title="แผน"></iframe></div><!--/SIDENAV--><div class="w">
 <div class="hd"><h1>⚙️ ตั้งค่าหน้าแผน</h1><a href="index.html?admin">← กลับ</a></div>
 <div class="c"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><input id="q" placeholder="🔍 ค้นหา" oninput="draw()" style="flex:1"><select id="fb" onchange="draw()"></select><select id="fk" onchange="draw()"></select><select id="fc" onchange="draw()"></select><select id="fg" onchange="draw()"></select><select id="fa" onchange="draw()"></select></div>
 <div id="t"></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#6b7280;align-items:center"><span>บันทึกในเบราว์เซอร์นี้ · ใช้กับตัวกรองในหน้าลูกค้า</span><span><button class="b" style="background:#eee" onclick="exp()">📋 คัดลอกไปใส่ customers.js</button> <button class="b" style="background:#D31145;color:#fff" onclick="sv()">✓ บันทึก</button></span></div></div></div>
@@ -22,5 +36,5 @@ t.innerHTML=`<table><tr><th>หน้าแผน</th><th>ยี่ห้อ</th
 <td><input class="a" type="number" value="${p.age??''}" style="width:70px"></td><td style="font-size:12px">${(p.plans||[]).map(x=>x[0]).join('<br>')||'-'}</td><td><a href="${p.url}" target="_blank">↗</a></td></tr>`).join('')}</table>`}
 function sv(){const o=JSON.parse(localStorage.getItem(KEY)||'{}');document.querySelectorAll('tr[data-id]').forEach(r=>{const id=r.dataset.id,v={brand:r.querySelector('.br').value,cat:r.querySelector('.ct').value,kind:r.querySelector('.k').value,g:r.querySelector('.g').value||null,age:r.querySelector('.a').value===''?null:+r.querySelector('.a').value};o[id]=v;Object.assign(CUSTOMERS[id],v)});localStorage.setItem(KEY,JSON.stringify(o));alert('บันทึกแล้ว')}
 function exp(){sv();const o=JSON.parse(localStorage.getItem(KEY)||'{}');navigator.clipboard.writeText(JSON.stringify(o,null,1));alert('คัดลอกแล้ว ส่งให้ผู้ช่วยอัปเดต customers.js ได้')}
-draw()</script><script src="js/admin-nav.js"></script>
-</body></html>
+draw()</script>
+<script src="js/sidenav.js"></script></body></html>

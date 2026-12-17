@@ -21,7 +21,21 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1
 .fm .t{background:#D31145;color:#fff;padding:12px 16px;font-weight:700}.fm .bdy{padding:16px;display:grid;gap:10px;font-size:14px;overflow:auto}.fm .ft{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid #e5e7eb}
 .nt{border-left:3px solid #D31145;padding:6px 12px;margin-bottom:10px}.nt .d{font-size:12px;color:#6b7280}
 @media print{.hd a,.tabs,.ib,.b,.noprint{display:none!important}body{background:#fff}.c{border:0}}
-</style></head><body><div class="w">
+</style><link rel="stylesheet" href="css/sidenav.css"></head><body><!--SIDENAV--><aside id="snav"><div class="sn-top"><a href="index.html?admin" class="sn-brand">🩺 <b>IPF</b></a><button class="sn-col" onclick="snCol()" title="ย่อ/ขยายเมนู">«</button></div>
+<a class="sn-i" href="index.html?admin" data-p="index.html">🏠 <span>หน้าแรก</span></a>
+<div class="sn-g" data-g="cust"><button class="sn-h" onclick="snG(this)">👤 <span>ลูกค้า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="customers.html" data-p="customers.html customer.html">📋 <span>จัดการลูกค้า</span></a>
+<div class="sn-sub sn-ct" id="snCust"><div class="sn-t">👤 ลูกค้าที่เปิดอยู่</div><a class="sn-i" data-t="ov" href="#">📊 <span>ภาพรวม</span></a><a class="sn-i" data-t="po" href="#">📄 <span>กรมธรรม์</span></a><a class="sn-i" data-t="of" href="#">🎯 <span>แผนเสนอ</span></a><a class="sn-i" data-t="no" href="#">📝 <span>Note</span></a><a class="sn-i" data-t="rp" href="#">🖨️ <span>Report</span></a></div>
+<a class="sn-i" href="current_customers.html" data-p="current_customers.html">💰 <span>ลูกค้าปัจจุบัน</span></a>
+<div class="sn-sub" id="snFav" data-r=""></div></div></div>
+<div class="sn-g" data-g="plan"><button class="sn-h" onclick="snG(this)">📄 <span>หน้าแผน</span><i>▾</i></button><div class="sn-s" id="snPlans" data-r=""></div></div>
+<a class="sn-i" href="hospitals.html" data-p="hospitals.html">🏥 <span>ค้นหา รพ.</span></a>
+<div class="sn-g" data-g="set"><button class="sn-h" onclick="snG(this)">⚙️ <span>ตั้งค่า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="settings.html" data-p="settings.html">🔗 <span>เชื่อม Sheet</span></a>
+<a class="sn-i" href="setup.html" data-p="setup.html">🗂️ <span>จัดการหน้าแผน</span></a>
+<a class="sn-i" href="import.html" data-p="import.html">📥 <span>นำเข้าแผน</span></a>
+<a class="sn-i" href="hospitals-edit.html" data-p="hospitals-edit.html">🏥 <span>แก้ไข รพ.</span></a></div></div>
+</aside><button id="snBtn" onclick="document.body.classList.toggle('sn-open')">☰</button><div id="snView" hidden><div class="sv-h"><b class="sv-t"></b><a class="sv-o" target="_blank" rel="noopener">↗ เปิดแท็บใหม่ (ส่งลูกค้า)</a><button class="sv-x" title="ปิด (Esc)">✕</button></div><iframe title="แผน"></iframe></div><!--/SIDENAV--><div class="w">
 <div class="hd"><h1 id="nm">👤 ลูกค้า</h1><span><a href="setup.html">⚙️ ตั้งค่าหน้าแผน</a> <a href="customers.html">← กลับหน้าจัดการ</a></span></div>
 <div id="st" style="font-size:12px;color:#6b7280;margin-top:8px"></div>
 <div class="tabs"><button class="tb on" data-t="ov">📊 ภาพรวม</button><button class="tb" data-t="po">📄 กรมธรรม์</button><button class="tb" data-t="of">🎯 แผนเสนอ</button><button class="tb" data-t="no">📝 Note</button><button class="tb" data-t="rp">🖨️ Report</button></div>
@@ -137,5 +151,5 @@ ov.onclick=e=>{if(e.target===ov)ov.style.display='none'};
 function pick(){C=L.find(x=>x.id===ID)||null;if(C)norm();draw()}
 pick();
 (async()=>{try{st.textContent='⏳ กำลังโหลดจาก Sheet…';const j=await api({action:'get'});if(j.rows&&j.rows.length){L=j.rows;localStorage.setItem(LS,JSON.stringify(L))}ok=true;st.textContent='✅ ซิงก์กับ Sheet แล้ว';pick()}catch(e){st.textContent='⚠️ ใช้ข้อมูลในเครื่อง ('+e.message+')'}})();
-</script><script src="js/admin-nav.js"></script>
-</body></html>
+</script>
+<script src="js/sidenav.js"></script></body></html>

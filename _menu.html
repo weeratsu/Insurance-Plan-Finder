@@ -1,0 +1,15 @@
+<!--SIDENAV--><aside id="snav"><div class="sn-top"><a href="{R}index.html?admin" class="sn-brand">🩺 <b>IPF</b></a><button class="sn-col" onclick="snCol()" title="ย่อ/ขยายเมนู">«</button></div>
+<a class="sn-i" href="{R}index.html?admin" data-p="index.html">🏠 <span>หน้าแรก</span></a>
+<div class="sn-g" data-g="cust"><button class="sn-h" onclick="snG(this)">👤 <span>ลูกค้า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="{R}customers.html" data-p="customers.html customer.html">📋 <span>จัดการลูกค้า</span></a>
+<div class="sn-sub sn-ct" id="snCust"><div class="sn-t">👤 ลูกค้าที่เปิดอยู่</div><a class="sn-i" data-t="ov" href="#">📊 <span>ภาพรวม</span></a><a class="sn-i" data-t="po" href="#">📄 <span>กรมธรรม์</span></a><a class="sn-i" data-t="of" href="#">🎯 <span>แผนเสนอ</span></a><a class="sn-i" data-t="no" href="#">📝 <span>Note</span></a><a class="sn-i" data-t="rp" href="#">🖨️ <span>Report</span></a></div>
+<a class="sn-i" href="{R}current_customers.html" data-p="current_customers.html">💰 <span>ลูกค้าปัจจุบัน</span></a>
+<div class="sn-sub" id="snFav" data-r="{R}"></div></div></div>
+<div class="sn-g" data-g="plan"><button class="sn-h" onclick="snG(this)">📄 <span>หน้าแผน</span><i>▾</i></button><div class="sn-s" id="snPlans" data-r="{R}"></div></div>
+<a class="sn-i" href="{R}hospitals.html" data-p="hospitals.html">🏥 <span>ค้นหา รพ.</span></a>
+<div class="sn-g" data-g="set"><button class="sn-h" onclick="snG(this)">⚙️ <span>ตั้งค่า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="{R}settings.html" data-p="settings.html">🔗 <span>เชื่อม Sheet</span></a>
+<a class="sn-i" href="{R}setup.html" data-p="setup.html">🗂️ <span>จัดการหน้าแผน</span></a>
+<a class="sn-i" href="{R}import.html" data-p="import.html">📥 <span>นำเข้าแผน</span></a>
+<a class="sn-i" href="{R}hospitals-edit.html" data-p="hospitals-edit.html">🏥 <span>แก้ไข รพ.</span></a></div></div>
+</aside><button id="snBtn" onclick="document.body.classList.toggle('sn-open')">☰</button><div id="snView" hidden><div class="sv-h"><b class="sv-t"></b><a class="sv-o" target="_blank" rel="noopener">↗ เปิดแท็บใหม่ (ส่งลูกค้า)</a><button class="sv-x" title="ปิด (Esc)">✕</button></div><iframe title="แผน"></iframe></div><!--/SIDENAV-->

@@ -5,8 +5,22 @@
 .b{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;background:#D31145;color:#fff}.b2{background:#fdeef2;color:#D31145;border:1px solid #f7c6d3}
 .tb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}input,select{padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th{background:#fdeef2;color:#D31145;padding:8px;text-align:left;position:sticky;top:0}td{padding:4px 6px;border-bottom:1px solid #eee}td input{width:100%;box-sizing:border-box}
-.x{background:none;border:0;cursor:pointer;font-size:16px}#msg{margin-top:8px;font-size:14px}</style></head>
-<body><div class="wrap home"><div class="hd"><div><h1>🏥 แก้ไขรายชื่อ รพ.</h1><p>AIA Smart Network</p></div></div>
+.x{background:none;border:0;cursor:pointer;font-size:16px}#msg{margin-top:8px;font-size:14px}</style><link rel="stylesheet" href="css/sidenav.css"></head>
+<body><!--SIDENAV--><aside id="snav"><div class="sn-top"><a href="index.html?admin" class="sn-brand">🩺 <b>IPF</b></a><button class="sn-col" onclick="snCol()" title="ย่อ/ขยายเมนู">«</button></div>
+<a class="sn-i" href="index.html?admin" data-p="index.html">🏠 <span>หน้าแรก</span></a>
+<div class="sn-g" data-g="cust"><button class="sn-h" onclick="snG(this)">👤 <span>ลูกค้า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="customers.html" data-p="customers.html customer.html">📋 <span>จัดการลูกค้า</span></a>
+<div class="sn-sub sn-ct" id="snCust"><div class="sn-t">👤 ลูกค้าที่เปิดอยู่</div><a class="sn-i" data-t="ov" href="#">📊 <span>ภาพรวม</span></a><a class="sn-i" data-t="po" href="#">📄 <span>กรมธรรม์</span></a><a class="sn-i" data-t="of" href="#">🎯 <span>แผนเสนอ</span></a><a class="sn-i" data-t="no" href="#">📝 <span>Note</span></a><a class="sn-i" data-t="rp" href="#">🖨️ <span>Report</span></a></div>
+<a class="sn-i" href="current_customers.html" data-p="current_customers.html">💰 <span>ลูกค้าปัจจุบัน</span></a>
+<div class="sn-sub" id="snFav" data-r=""></div></div></div>
+<div class="sn-g" data-g="plan"><button class="sn-h" onclick="snG(this)">📄 <span>หน้าแผน</span><i>▾</i></button><div class="sn-s" id="snPlans" data-r=""></div></div>
+<a class="sn-i" href="hospitals.html" data-p="hospitals.html">🏥 <span>ค้นหา รพ.</span></a>
+<div class="sn-g" data-g="set"><button class="sn-h" onclick="snG(this)">⚙️ <span>ตั้งค่า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="settings.html" data-p="settings.html">🔗 <span>เชื่อม Sheet</span></a>
+<a class="sn-i" href="setup.html" data-p="setup.html">🗂️ <span>จัดการหน้าแผน</span></a>
+<a class="sn-i" href="import.html" data-p="import.html">📥 <span>นำเข้าแผน</span></a>
+<a class="sn-i" href="hospitals-edit.html" data-p="hospitals-edit.html">🏥 <span>แก้ไข รพ.</span></a></div></div>
+</aside><button id="snBtn" onclick="document.body.classList.toggle('sn-open')">☰</button><div id="snView" hidden><div class="sv-h"><b class="sv-t"></b><a class="sv-o" target="_blank" rel="noopener">↗ เปิดแท็บใหม่ (ส่งลูกค้า)</a><button class="sv-x" title="ปิด (Esc)">✕</button></div><iframe title="แผน"></iframe></div><!--/SIDENAV--><div class="wrap home"><div class="hd"><div><h1>🏥 แก้ไขรายชื่อ รพ.</h1><p>AIA Smart Network</p></div></div>
 <div class="c"><div class="tb"><button class="b b2" onclick="exp()">⬇️ Export Excel</button><label class="b b2">⬆️ Import Excel<input type="file" accept=".xlsx,.xls" hidden onchange="imp(this.files[0]);this.value=''"></label>
 <span style="flex:1"></span>ประกาศ ณ <input id="dt" style="width:140px"></div>
 <div style="font-size:12px;color:#666;margin-top:6px">Excel คอลัมน์: <b>ภาค</b> · <b>ชื่อ</b> (เต็ม เช่น โรงพยาบาลกรุงเทพ) · <b>ใหม่</b> (Y = ป้าย NEW)</div></div>
@@ -41,4 +55,4 @@ async function save(){try{if(!window.showDirectoryPicker)throw new Error('เบ
  const js=await D.getDirectoryHandle('js');const w=await(await js.getFileHandle('network.js')).createWritable();await w.write(txt);await w.close();SRC=txt;
  msg.innerHTML=`✅ บันทึก ${R.length} แห่งลง js/network.js แล้ว → push ด้วย GitHub Desktop`}catch(e){if(e.name!=='AbortError')msg.innerHTML='❌ '+(e.name==='NotFoundError'?'ไม่พบ js/network.js — เลือกโฟลเดอร์ Insurance Plan Finder':e.message)}}
 draw();
-</script><script src="js/admin-nav.js"></script></body></html>
+</script><script src="js/sidenav.js"></script></body></html>

@@ -6,7 +6,21 @@
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}.k{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px}.k .l{font-size:12px;color:#6b7280}.k .v{font-size:21px;font-weight:700}.k .s{font-size:12px;color:#6b7280}
 table{width:100%;border-collapse:collapse;font-size:13px}th{background:#fdeef2;color:#D31145;padding:7px 8px;white-space:nowrap;text-align:right}td{padding:6px 8px;border-bottom:1px solid #f1f5f9;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 .bar{height:12px;background:#e5e7eb;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#D31145}.now{background:#fff7e6;font-weight:600}.tag{background:#D31145;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px}
-.g{color:#047857}.r{color:#b91c1c}.m{color:#9ca3af}</style></head><body><div class="w" id="app">⏳ กำลังโหลด…</div>
+.g{color:#047857}.r{color:#b91c1c}.m{color:#9ca3af}</style><link rel="stylesheet" href="css/sidenav.css"></head><body><!--SIDENAV--><aside id="snav"><div class="sn-top"><a href="index.html?admin" class="sn-brand">🩺 <b>IPF</b></a><button class="sn-col" onclick="snCol()" title="ย่อ/ขยายเมนู">«</button></div>
+<a class="sn-i" href="index.html?admin" data-p="index.html">🏠 <span>หน้าแรก</span></a>
+<div class="sn-g" data-g="cust"><button class="sn-h" onclick="snG(this)">👤 <span>ลูกค้า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="customers.html" data-p="customers.html customer.html">📋 <span>จัดการลูกค้า</span></a>
+<div class="sn-sub sn-ct" id="snCust"><div class="sn-t">👤 ลูกค้าที่เปิดอยู่</div><a class="sn-i" data-t="ov" href="#">📊 <span>ภาพรวม</span></a><a class="sn-i" data-t="po" href="#">📄 <span>กรมธรรม์</span></a><a class="sn-i" data-t="of" href="#">🎯 <span>แผนเสนอ</span></a><a class="sn-i" data-t="no" href="#">📝 <span>Note</span></a><a class="sn-i" data-t="rp" href="#">🖨️ <span>Report</span></a></div>
+<a class="sn-i" href="current_customers.html" data-p="current_customers.html">💰 <span>ลูกค้าปัจจุบัน</span></a>
+<div class="sn-sub" id="snFav" data-r=""></div></div></div>
+<div class="sn-g" data-g="plan"><button class="sn-h" onclick="snG(this)">📄 <span>หน้าแผน</span><i>▾</i></button><div class="sn-s" id="snPlans" data-r=""></div></div>
+<a class="sn-i" href="hospitals.html" data-p="hospitals.html">🏥 <span>ค้นหา รพ.</span></a>
+<div class="sn-g" data-g="set"><button class="sn-h" onclick="snG(this)">⚙️ <span>ตั้งค่า</span><i>▾</i></button><div class="sn-s">
+<a class="sn-i" href="settings.html" data-p="settings.html">🔗 <span>เชื่อม Sheet</span></a>
+<a class="sn-i" href="setup.html" data-p="setup.html">🗂️ <span>จัดการหน้าแผน</span></a>
+<a class="sn-i" href="import.html" data-p="import.html">📥 <span>นำเข้าแผน</span></a>
+<a class="sn-i" href="hospitals-edit.html" data-p="hospitals-edit.html">🏥 <span>แก้ไข รพ.</span></a></div></div>
+</aside><button id="snBtn" onclick="document.body.classList.toggle('sn-open')">☰</button><div id="snView" hidden><div class="sv-h"><b class="sv-t"></b><a class="sv-o" target="_blank" rel="noopener">↗ เปิดแท็บใหม่ (ส่งลูกค้า)</a><button class="sv-x" title="ปิด (Esc)">✕</button></div><iframe title="แผน"></iframe></div><!--/SIDENAV--><div class="w" id="app">⏳ กำลังโหลด…</div>
 <script>document.write('<script src="data/customers.js?v='+Date.now()+'"><\/script>')</script><script src="js/config-sheet.js" onerror=""></script><script src="js/pay.js"></script><script src="data/plan_values.js?v=1"></script>
 <script>
 /* policy.html (Dec 4 2026) — one page for ANY bought policy: policy.html?id=<customer id>&u=<contract uid> (or &no=<policy no>)
@@ -47,4 +61,4 @@ function draw(L){const C=L.find(x=>x.id===Q.get('id'));if(!C){app.innerHTML='ไ
  document.title=(x.name||'กรมธรรม์')+' · '+(C.name||'')}
 let L=JSON.parse(localStorage.getItem(LS)||'[]');draw(L);
 api({action:'get'}).then(j=>{if(j.rows&&j.rows.length){L=j.rows;localStorage.setItem(LS,JSON.stringify(L));draw(L)}}).catch(()=>{});
-</script></body></html>
+</script><script src="js/sidenav.js"></script></body></html>
