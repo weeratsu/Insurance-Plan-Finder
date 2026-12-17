@@ -11,6 +11,7 @@ const CUSTOMERS={
  "m74-1m":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["Pay Life Plus 10Pay",1000000,156260],["Pay Life Plus 15Pay",1000000,131980],["Pay Life Plus 20Pay",1000000,121350]],icon:"👨",lbl:"ประกันชีวิต 1M · ชาย 74",url:"plans/life_m74_1m.html"},
  "m74-500k":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["Pay Life Plus 10Pay",500000,78380],["Pay Life Plus 15Pay",500000,66240],["Pay Life Plus 20Pay",500000,60925]],icon:"👨",lbl:"ประกันชีวิต 500K · ชาย 74",url:"plans/life_m74_500k.html"},
  "m74-20pay":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["20Pay ทุน 250K", 250000.0, 30712.5], ["20Pay ทุน 300K", 300000.0, 36855.0], ["20Pay ทุน 400K", 400000.0, 49140.0], ["20Pay ทุน 500K", 500000.0, 60925.0], ["20Pay ทุน 1M", 1000000.0, 121350.0]],icon:"👨",lbl:"ประกันชีวิต 20Pay 250K–1M · ชาย 74",url:"plans/life_m74_20pay.html"},
+ "m74-pa":{brand:"aia",cat:"pa",kind:"main",g:"m",age:74,plans:[["AIA NPA 3000", 600000, 4700], ["AIA NPA 4600", 600000, 7350], ["AIA NPA 7900", 2200000, 13000]],icon:"👨",lbl:"อุบัติเหตุ PA · ชาย 74",url:"plans/pa_m74.html"},
  "rung-45":{brand:"aia",cat:"savings",kind:"main",g:"f",age:45,plans:[["AIA Saving Sure (NP)", 100000, 33448], ["AIA Endowment 15/25", 370000, 30710], ["AIA Excellent (Non Par)", 200000, 30980], ["5Pay10 (Non Par)", 35000, 30800]],icon:"👩",lbl:"ออมทรัพย์ · หญิง 45",url:"plans/savings_f45.html"},
  "captain-25":{brand:"aia",cat:"savings",kind:"main",g:"m",age:25,plans:[["5Pay10 (Non Par)", 30000, 26100], ["AIA Endowment 15/25", 350000, 28350], ["AIA Excellent (Non Par)", 170000, 25993]],icon:"👨",lbl:"ออมทรัพย์ · ชาย 25",url:"plans/savings_m25.html"},
  "pirung-74":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["Pay Life Plus 20Pay · เบี้ย 30,713", 250000, 30712.5], ["Pay Life Plus 20Pay · เบี้ย 25,000", 203500.2, 25000]],icon:"👨",lbl:"ประกันชีวิต · ชาย 74",url:"plans/life_m74.html"},
@@ -36,7 +37,7 @@ const CUSTOMERS={
 (function(){try{const o=JSON.parse(localStorage.getItem('ipf_page_meta')||'{}');for(const k in o)if(CUSTOMERS[k])Object.assign(CUSTOMERS[k],o[k])}catch(e){}})();
 
 const BRANDS={aia:"AIA",allianz:"Allianz Ayudhya"};
-const CATS={life:"ประกันชีวิต",savings:"ออมทรัพย์",health:"สุขภาพ",mpci:"MPCI Plus",ahc:"Health Cancer",annuity:"บำนาญ"};
+const CATS={life:"ประกันชีวิต",savings:"ออมทรัพย์",health:"สุขภาพ",mpci:"MPCI Plus",ahc:"Health Cancer",annuity:"บำนาญ",pa:"อุบัติเหตุ"};
 
 // ข้อมูลจากเอกสารกรมธรรม์จริง (ผูกด้วย page id) — ใช้เติมช่องที่ว่างในหน้าลูกค้า
 const POLICY_DOCS={
