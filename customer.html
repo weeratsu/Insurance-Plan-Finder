@@ -135,7 +135,7 @@ function sv(kind){const O=EI>=0?pol()[EI]:{};const x={...O,kind,mode:e_md.value,
  const dv={};e_dv.value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(q=>/^\d{4}$/.test(q[0])&&q[1]).forEach(q=>dv[q[0]]=[+q[1].replace(/,/g,''),/^a/i.test(q[2]||'')?'a':'f']);if(Object.keys(dv).length)x.div=dv;else delete x.div;
  x.div_acc=+e_da.value||null;x.div_src=e_ds.value.trim();x.doc=e_doc.value.trim()||x.doc||''}
  if(kind==='main'){x.page=e_pg.value;x.plan=+e_pl.value||0}else{x.page=e_pg.value;x.plan=+e_pl.value||0;x.rid=(CUSTOMERS[x.page]||{}).rid||rid(x);delete x.rider;const lk=document.getElementById('e_lk');if(lk&&lk.value)x.link=lk.value;else delete x.link}
- if(C.dob&&x.date){const b=new Date(C.dob),t=new Date(x.date);let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;x.age=a}else x.age=(EI>=0?pol()[EI].age:null)??C.age;
+ {const fa=document.getElementById('f_a'),v=fa&&fa.value!==''?+fa.value:null;if(v!=null&&!isNaN(v))x.age=v;else if(C.dob&&x.date){const b=new Date(C.dob),t=new Date(x.date);let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;x.age=a}else x.age=(EI>=0?pol()[EI].age:null)??C.age;}
  const P=pol();if(EI>=0)P[EI]=x;else P.push(x);C.bought=P;ov.style.display='none';save()}
 function pgL(){return Array.isArray(C.pages)&&C.pages.length?C.pages.slice():(C.page?[C.page]:[])}
 function setPg(G){C.pages=G;C.page=G[0]||'';save()}

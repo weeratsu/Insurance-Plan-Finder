@@ -13,6 +13,7 @@ const CUSTOMERS={
  "m74-20pay":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["20Pay ทุน 250K", 250000.0, 30712.5], ["20Pay ทุน 300K", 300000.0, 36855.0], ["20Pay ทุน 400K", 400000.0, 49140.0], ["20Pay ทุน 500K", 500000.0, 60925.0], ["20Pay ทุน 1M", 1000000.0, 121350.0]],icon:"👨",lbl:"ประกันชีวิต 20Pay 250K–1M · ชาย 74",url:"plans/life_m74_20pay.html"},
  "m74-pa":{brand:"aia",cat:"pa",kind:"main",g:"m",age:74,plans:[["AIA NPA 3000", 600000, 4700], ["AIA NPA 4600", 600000, 7350], ["AIA NPA 7900", 2200000, 13000]],icon:"👨",lbl:"อุบัติเหตุ PA · ชาย 74",url:"plans/pa_m74.html"},
  "max3-index":{brand:"aia",cat:"savings",kind:"main",plans:[["AIA Max 3 Index 8/15",150000,150000]],icon:"📈",lbl:"AIA Max 3 Index 8/15 · ทุน 150K",url:"plans/savings_max3.html"},
+ "maerung-pa":{brand:"aia",cat:"pa",kind:"main",g:"f",age:70,plans:[["AIA NPA 4600",600000,7350]],icon:"👩",lbl:"อุบัติเหตุ PA · หญิง 70",url:"plans/pa_f70.html"},
  "rung-45":{brand:"aia",cat:"savings",kind:"main",g:"f",age:45,plans:[["AIA Saving Sure (NP)", 100000, 33448], ["AIA Endowment 15/25", 370000, 30710], ["AIA Excellent (Non Par)", 200000, 30980], ["5Pay10 (Non Par)", 35000, 30800]],icon:"👩",lbl:"ออมทรัพย์ · หญิง 45",url:"plans/savings_f45.html"},
  "captain-25":{brand:"aia",cat:"savings",kind:"main",g:"m",age:25,plans:[["5Pay10 (Non Par)", 30000, 26100], ["AIA Endowment 15/25", 350000, 28350], ["AIA Excellent (Non Par)", 170000, 25993]],icon:"👨",lbl:"ออมทรัพย์ · ชาย 25",url:"plans/savings_m25.html"},
  "pirung-74":{brand:"aia",cat:"life",kind:"main",g:"m",age:74,plans:[["Pay Life Plus 20Pay · เบี้ย 30,713", 250000, 30712.5], ["Pay Life Plus 20Pay · เบี้ย 25,000", 203500.2, 25000]],icon:"👨",lbl:"ประกันชีวิต · ชาย 74",url:"plans/life_m74.html"},
@@ -44,5 +45,7 @@ const CATS={life:"ประกันชีวิต",savings:"ออมทรั
 const POLICY_DOCS={
  "mae-68":{no:"T228396402",date:"2022-01-30",end:"2053-01-30",pm:"card",doc:"policies/mum_aia.html"},
  "vorn-43":{no:"T242653943",date:"2024-12-25",end:"2080-12-25",pm:"card",doc:"policies/wr_aia.html"},
+ "maerung-pa":{no:"P263376241",date:"2025-09-28",end:"2031-09-28",pm:"counter"},
+ "m74-20pay":{no:"T256764006",date:"2026-12-26",end:"2051-12-26",pm:"card"},
  "allianz-self":{no:"3088463667",date:"2020-11-29",end:"2045-11-29",doc:"policies/wr_allianz.html"}
 };
